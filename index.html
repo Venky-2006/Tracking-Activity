@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM #5 - Activity Tracking Log</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">CRM Activity Tracker</h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-list-check"></i> Activity Log</a></li>
+                    <li><a href="#"><i class="fas fa-user-tag"></i> Clients</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h2><i class="fas fa-bullseye"></i> Log Customer Interactions</h2>
+
+            <section id="activity-entry" class="card">
+                <h3>Add New Activity</h3>
+                <form id="activity-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="type">Activity Type</label>
+                            <select id="type" required>
+                                <option value="Call">Call</option>
+                                <option value="Meeting">Meeting</option>
+                                <option value="Email">Email</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="client">Client / Contact Name</label>
+                            <input type="text" id="client" placeholder="e.g., Jane Doe @ Alpha Corp" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date & Time</label>
+                            <input type="datetime-local" id="date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject / Purpose</label>
+                        <input type="text" id="subject" placeholder="Brief summary of interaction" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="details">Activity Details</label>
+                        <textarea id="details" rows="3" placeholder="Detailed notes about the conversation/outcome..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Log Activity</button>
+                </form>
+            </section>
+
+            <section id="activity-list-section" class="card mt-2">
+                <h3>Open Activities (<span id="open-count">0</span>)</h3>
+                <div class="activity-filters">
+                    <label>Filter:</label>
+                    <select id="status-filter">
+                        <option value="open">Open</option>
+                        <option value="closed">Closed</option>
+                        <option value="all">All</option>
+                    </select>
+                </div>
+                
+                <div id="activity-list">
+                    <p id="no-activities" class="text-center">No open activities found. Time to make some calls!</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 CRM Activity Tracking Project</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
